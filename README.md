@@ -40,3 +40,7 @@ The included schema allows public INSERT only; it does not grant public SELECT a
 - Member names are displayed without invented job titles or assigning an individual portrait to a person.
 - Official social profile URLs remain placeholders and should be replaced with the club's actual accounts.
 - The website is student-run and is not affiliated with Apple Inc.
+
+
+## Member photography note
+The member area uses authentic group/event photographs and lists the known member names separately. Individual headshots are not included in the supplied project or verified source assets; do not label a face as Nour, Yoser, or another member without receiving that person’s confirmed portrait. Add confirmed portraits to `public/images/members/` when supplied.
