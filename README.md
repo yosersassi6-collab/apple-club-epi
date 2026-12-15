@@ -1,27 +1,42 @@
-# Apple Club EPI — Vercel website
+# Apple Club EPI — Website refresh
 
-A responsive Next.js website inspired by the supplied Apple Club EPI screen recordings: dark premium look, green accent, mobile bottom navigation, appearance controls, activities, events, gallery, FAQ, join form and a small FAQ assistant.
+This is an update of the existing Apple Club EPI Next.js project. It keeps the original Next.js / React / TypeScript setup and adds a larger club showcase, original club photography, an events archive, a filtered photo gallery with lightbox, a member-name section, SwiftUI showcase, expanded FAQ and an improved registration form.
+
+## Original club photographs
+
+The site uses the authentic images published on the club's original reference website (`https://appleclub-nu.vercel.app/`) via their public image paths. The image references are centralized in `app/page.tsx` in the `photos` object. This avoids substituting stock or AI-generated people. If the original image host or paths change, update those URLs or copy the images into `public/images/` and point the constants to the local files.
 
 ## Run locally
 
 1. Install Node.js 20 or newer.
 2. Open this folder in VS Code / terminal.
-3. Run `npm install`
-4. Run `npm run dev`
-5. Open http://localhost:3000
+3. Run `npm install`.
+4. Run `npm run dev`.
+5. Open http://localhost:3000.
 
 ## Deploy on Vercel
 
-1. Create a GitHub repository and upload the contents of this folder.
-2. Sign in at https://vercel.com and choose **Add New → Project**.
-3. Import the GitHub repository.
-4. Framework: Next.js (detected automatically). Build command: `npm run build`.
-5. Click **Deploy**. Vercel will provide your public URL.
+1. Replace the contents of the existing GitHub repository with this project folder (keep the repository root at the folder contents, not an extra nested directory).
+2. Commit and push to the connected `main` branch.
+3. Vercel should automatically start a deployment because the existing GitHub repository is connected.
+4. Check the deployment build log and open the deployed site after it succeeds.
 
-## Important about the registration form
+## Registration form / Supabase
 
-The Join Us form currently saves entries in the browser's local storage on the same device. It is a working front-end demo, not a central application system. For real club-wide registration storage, create a Supabase project, run `supabase/schema.sql` in its SQL Editor, add the values from `.env.example` as Vercel Environment Variables, then wire the form to Supabase. Do not publish an admin dashboard with public database read permissions. Set up authenticated admin roles and row-level security before collecting real student data.
+The form uses Supabase if both environment variables are configured. Otherwise it clearly remains in local demo mode and stores submissions only in the visitor's browser.
 
-## Club details to confirm
+1. Create or open the club's Supabase project.
+2. Run `supabase/schema.sql` in the Supabase SQL Editor.
+3. Add these environment variables in Vercel Project Settings → Environment Variables (and locally in `.env.local`):
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+4. Redeploy after adding the variables.
 
-The email and campus location are prefilled as `apple.epiclub@gmail.com` and `EPI Sup, Sousse, Tunisia`. Replace these if the official contact details differ. Social links are placeholders and should be replaced with official club accounts.
+The included schema allows public INSERT only; it does not grant public SELECT access. Add a properly authenticated admin role before creating any registration-management dashboard. Never put a service-role key in browser code.
+
+## Content accuracy
+
+- The event archive includes activities named on the reference website. Dates marked as generic or club activity are intentionally not presented as confirmed upcoming dates.
+- Member names are displayed without invented job titles or assigning an individual portrait to a person.
+- Official social profile URLs remain placeholders and should be replaced with the club's actual accounts.
+- The website is student-run and is not affiliated with Apple Inc.
